@@ -72,8 +72,8 @@ export const TaskTool = Tool.defineEffect(
         return yield* Effect.fail(new Error(`Unknown agent type: ${params.subagent_type} is not a valid agent type`))
       }
 
-      const hasTask = next.permission.some((rule) => rule.permission === "task")
-      const hasTodo = next.permission.some((rule) => rule.permission === "todowrite")
+      const canTask = next.permission.some((rule) => rule.permission === "task")
+      const canTodo = next.permission.some((rule) => rule.permission === "todowrite")
 
       const taskID = params.task_id
       const session = taskID
@@ -89,7 +89,7 @@ export const TaskTool = Tool.defineEffect(
             parentID: ctx.sessionID,
             title: params.description + ` (@${next.name} subagent)`,
             permission: [
-              ...(hasTodo
+              ...(canTodo
                 ? []
                 : [
                     {
@@ -98,7 +98,7 @@ export const TaskTool = Tool.defineEffect(
                       action: "deny" as const,
                     },
                   ]),
-              ...(hasTask
+              ...(canTask
                 ? []
                 : [
                     {
@@ -154,8 +154,8 @@ export const TaskTool = Tool.defineEffect(
                 },
                 agent: next.name,
                 tools: {
-                  ...(hasTodo ? {} : { todowrite: false }),
-                  ...(hasTask ? {} : { task: false }),
+                  ...(canTodo ? {} : { todowrite: false }),
+                  ...(canTask ? {} : { task: false }),
                   ...Object.fromEntries((cfg.experimental?.primary_tools ?? []).map((item) => [item, false])),
                 },
                 parts,
