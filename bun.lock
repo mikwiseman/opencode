@@ -329,7 +329,7 @@
     },
     "packages/mobile-voice": {
       "name": "mobile-voice",
-      "version": "1.0.2",
+      "version": "1.0.0",
       "dependencies": {
         "@fugood/react-native-audio-pcm-stream": "1.1.4",
         "@react-navigation/bottom-tabs": "^7.15.5",
